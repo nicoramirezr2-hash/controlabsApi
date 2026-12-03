@@ -5,10 +5,12 @@ import environmentRouter from './environment.routes';
 import assetRouter from './asset.routes';
 import incidentRouter from './incident.routes'; 
 import dashboardRouter from './dashboard.routes'; 
+import authRouter from './auth.routes';
 
 const rootRouter = Router();
 
 rootRouter.use('/loans', loanRouter);
+rootRouter.use('/auth', authRouter);
 rootRouter.use('/users', userRouter);
 rootRouter.use('/environments', environmentRouter);
 rootRouter.use('/assets', assetRouter);

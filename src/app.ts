@@ -6,6 +6,7 @@ import loanRoutes from './routers/loan.routes';
 import environmentRoutes from './routers/environment.routes';
 import userRoutes from './routers/user.routes';
 import assetRoutes from './routers/asset.routes';
+import authRoutes from './routers/auth.routes';
 
 const app = express();
 
@@ -13,6 +14,7 @@ const app = express();
 app.use(cors()); 
 app.use(express.json()); 
 app.use(requestLogger); 
+app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/loans', loanRoutes); 
 app.use('/api/v1/environments', environmentRoutes); 
 app.use('/api/v1/users', userRoutes);
