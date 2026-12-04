@@ -1,28 +1,38 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { assetService } from '../container';
+import { CreateEquipmentDTO, UpdateEquipmentDTO } from '../dtos/management.dto';
 
 export class AssetController {
-    public static createAsset = (req: Request, res: Response): void => {
-        res.status(501).json({ 
-            success: false, 
-            message: 'El registro de un nuevo equipo todavía no está implementado.' 
-        });
-    };
+  public static createAsset = async (
+    req: Request<Record<string, string>, unknown, CreateEquipmentDTO>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      res.status(201).json({ success: true, data: await assetService.createEquipment(req.body) });
+    } catch (error) {
+      next(error);
+    }
+  };
 
-    public static getAssets = (req: Request, res: Response): void => {
-        const { room } = req.query; 
-        res.status(501).json({ 
-            success: false, 
-            message: room 
-                ? `La consulta de equipos para el salón ${room} todavía no está implementada.` 
-                : 'El listado global de equipos todavía no está implementado.' 
-        });
-    };
+  public static getAssets = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const roomId = typeof req.query.roomId === 'string' ? req.query.roomId : undefined;
+      res.status(200).json({ success: true, data: await assetService.listEquipment(roomId) });
+    } catch (error) {
+      next(error);
+    }
+  };
 
-    public static updatePartialAsset = (req: Request, res: Response): void => {
-        const { id } = req.params;
-        res.status(501).json({ 
-            success: false, 
-            message: `La actualización parcial (PATCH) del equipo ${id} todavía no está implementada.` 
-        });
-    };
+  public static updatePartialAsset = async (
+    req: Request<{ id: string }, unknown, UpdateEquipmentDTO>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      res.status(200).json({ success: true, data: await assetService.updateEquipment(req.params.id, req.body) });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

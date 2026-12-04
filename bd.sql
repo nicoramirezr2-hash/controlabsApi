@@ -46,15 +46,18 @@ CREATE TABLE loans (
 
 CREATE TABLE incidents (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  equipment_id UUID NOT NULL REFERENCES equipment(id) ON DELETE RESTRICT,
+  equipment_id UUID REFERENCES equipment(id) ON DELETE RESTRICT,
+  room_id UUID REFERENCES rooms(id) ON DELETE RESTRICT,
   reported_by UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   descripcion TEXT NOT NULL,
   prioridad VARCHAR(10) NOT NULL CHECK (prioridad IN ('BAJA', 'MEDIA', 'ALTA')),
   estado VARCHAR(16) NOT NULL DEFAULT 'PENDIENTE'
     CHECK (estado IN ('PENDIENTE', 'EN_PROCESO', 'RESUELTA')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK ((equipment_id IS NOT NULL) <> (room_id IS NOT NULL))
 );
 
 CREATE INDEX idx_equipment_room ON equipment(room_id);
 CREATE INDEX idx_loans_room_created ON loans(room_id, created_at DESC);
 CREATE INDEX idx_incidents_equipment_status ON incidents(equipment_id, estado);
+CREATE INDEX idx_incidents_room_status ON incidents(room_id, estado);

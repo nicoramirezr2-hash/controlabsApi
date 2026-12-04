@@ -1,10 +1,12 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { dashboardService } from '../container';
 
 export class DashboardController {
-    public static getSummary = (req: Request, res: Response): void => {
-        res.status(501).json({ 
-            success: false, 
-            message: 'El servicio de métricas y contadores consolidados del dashboard todavía no está implementado.' 
-        });
-    };
+  public static getSummary = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      res.status(200).json({ success: true, data: await dashboardService.getSummary() });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

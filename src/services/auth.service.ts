@@ -2,10 +2,10 @@ import bcrypt from 'bcryptjs';
 import { AuthenticatedUser } from '../auth/authenticated-user';
 import { createAccessToken, TOKEN_LIFETIME_SECONDS } from '../auth/jwt';
 import { DomainError } from '../errors/domain.error';
-import { UserRepository } from '../repositories/user.repository';
+import { AuthUserRepository } from '../repositories/auth-user.repository';
 
 export class AuthService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(private readonly userRepository: AuthUserRepository) {}
 
   public async login(
     email: string,

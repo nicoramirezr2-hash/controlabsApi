@@ -1,25 +1,37 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { environmentService } from '../container';
+import { CreateRoomDTO, UpdateRoomDTO } from '../dtos/management.dto';
 
 export class EnvironmentController {
-    public static getAllEnvironments = (req: Request, res: Response): void => {
-        res.status(501).json({ 
-            success: false, 
-            message: 'El listado de ambientes todavía no está implementado.' 
-        });
-    };
+  public static getAllEnvironments = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      res.status(200).json({ success: true, data: await environmentService.listRooms() });
+    } catch (error) {
+      next(error);
+    }
+  };
 
-    public static createEnvironment = (req: Request, res: Response): void => {
-        res.status(501).json({ 
-            success: false, 
-            message: 'La creación de un nuevo ambiente todavía no está implementada.' 
-        });
-    };
+  public static createEnvironment = async (
+    req: Request<Record<string, string>, unknown, CreateRoomDTO>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      res.status(201).json({ success: true, data: await environmentService.createRoom(req.body) });
+    } catch (error) {
+      next(error);
+    }
+  };
 
-    public static updatePartialEnvironment = (req: Request, res: Response): void => {
-        const { id } = req.params;
-        res.status(501).json({ 
-            success: false, 
-            message: `La actualización parcial (PATCH) del ambiente ${id} todavía no está implementada.` 
-        });
-    };
+  public static updatePartialEnvironment = async (
+    req: Request<{ id: string }, unknown, UpdateRoomDTO>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      res.status(200).json({ success: true, data: await environmentService.updateRoom(req.params.id, req.body) });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

@@ -1,15 +1,18 @@
 import { Router } from 'express';
 import { UserController } 
 from '../controllers/user.controller';
-import { validateUserPayload } from '../middlewares/validateUser.middleware';
+import {
+  validateCreateUser,
+  validateResourceId,
+  validateUpdateUser
+} from '../middlewares/validateManagement.middleware';
 
 const router = Router();
 
-router.post('/', validateUserPayload, UserController.createUser);
 router.get('/', UserController.getAllUsers);
-router.post('/', UserController.createUser);
-router.get('/:id', UserController.getUserById);
-router.patch('/:id', UserController.updatePartialUser);
-router.delete('/:id', UserController.deleteLogicalUser);
+router.post('/', validateCreateUser, UserController.createUser);
+router.get('/:id', validateResourceId, UserController.getUserById);
+router.patch('/:id', validateResourceId, validateUpdateUser, UserController.updatePartialUser);
+router.delete('/:id', validateResourceId, UserController.deleteLogicalUser);
 
 export default router;
