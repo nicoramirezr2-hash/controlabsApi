@@ -1,11 +1,7 @@
 import { PrismaClient } from '@prisma/client';
+import { DashboardSummaryDTO } from '../dtos/dashboard.dto';
 
-export interface DashboardSummary {
-  totalUsuarios: number;
-  ambientesActivos: number;
-  equiposOperativos: number;
-  novedadesCriticasSinResolver: number;
-}
+export type DashboardSummary = DashboardSummaryDTO;
 
 export interface DashboardRepository {
   getDashboardSummary(): Promise<DashboardSummary>;

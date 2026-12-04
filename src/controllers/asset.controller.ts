@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from 'express';
 import { assetService } from '../container';
-import { CreateEquipmentDTO, UpdateEquipmentDTO } from '../dtos/management.dto';
+import { CreateAssetDTO, UpdateAssetDTO } from '../dtos/asset.dto';
 
 export class AssetController {
   public static createAsset = async (
-    req: Request<Record<string, string>, unknown, CreateEquipmentDTO>,
+    req: Request<Record<string, string>, unknown, CreateAssetDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -25,7 +25,7 @@ export class AssetController {
   };
 
   public static updatePartialAsset = async (
-    req: Request<{ id: string }, unknown, UpdateEquipmentDTO>,
+    req: Request<{ id: string }, unknown, UpdateAssetDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { incidentService } from '../container';
-import { CreateIncidentDTO, UpdateIncidentDTO } from '../dtos/management.dto';
+import { CreateIncidentDTO, UpdateIncidentDTO } from '../dtos/incident.dto';
 
 export class IncidentController {
   public static createIncident = async (

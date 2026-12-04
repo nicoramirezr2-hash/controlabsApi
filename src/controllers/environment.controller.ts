@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { environmentService } from '../container';
-import { CreateRoomDTO, UpdateRoomDTO } from '../dtos/management.dto';
+import { CreateEnvironmentDTO, UpdateEnvironmentDTO } from '../dtos/environment.dto';
 
 export class EnvironmentController {
   public static getAllEnvironments = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -12,7 +12,7 @@ export class EnvironmentController {
   };
 
   public static createEnvironment = async (
-    req: Request<Record<string, string>, unknown, CreateRoomDTO>,
+    req: Request<Record<string, string>, unknown, CreateEnvironmentDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -24,7 +24,7 @@ export class EnvironmentController {
   };
 
   public static updatePartialEnvironment = async (
-    req: Request<{ id: string }, unknown, UpdateRoomDTO>,
+    req: Request<{ id: string }, unknown, UpdateEnvironmentDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

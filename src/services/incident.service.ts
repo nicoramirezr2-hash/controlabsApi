@@ -1,4 +1,4 @@
-import { CreateIncidentDTO, UpdateIncidentDTO } from '../dtos/management.dto';
+import { CreateIncidentDTO, UpdateIncidentDTO } from '../dtos/incident.dto';
 import { Incident, IncidentRepository } from '../repositories/incident.repository';
 
 export class IncidentService {

@@ -1,5 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
-import { CreateEquipmentDTO, EquipmentStatus, EquipmentType, UpdateEquipmentDTO } from '../dtos/management.dto';
+import { CreateAssetDTO, EquipmentStatus, EquipmentType, UpdateAssetDTO } from '../dtos/asset.dto';
 import { DomainError } from '../errors/domain.error';
 
 export interface Equipment {
@@ -13,8 +13,8 @@ export interface Equipment {
 
 export interface AssetRepository {
   listEquipment(roomId?: string): Promise<Equipment[]>;
-  createEquipment(input: CreateEquipmentDTO): Promise<Equipment>;
-  updateEquipment(id: string, input: UpdateEquipmentDTO): Promise<Equipment>;
+  createEquipment(input: CreateAssetDTO): Promise<Equipment>;
+  updateEquipment(id: string, input: UpdateAssetDTO): Promise<Equipment>;
 }
 
 const toEquipment = (equipment: {
@@ -41,7 +41,7 @@ export class PrismaAssetRepository implements AssetRepository {
     return equipment.map(toEquipment);
   }
 
-  public async createEquipment(input: CreateEquipmentDTO): Promise<Equipment> {
+  public async createEquipment(input: CreateAssetDTO): Promise<Equipment> {
     try {
       return toEquipment(await this.database.equipment.create({ data: input }));
     } catch (error) {
@@ -49,7 +49,7 @@ export class PrismaAssetRepository implements AssetRepository {
     }
   }
 
-  public async updateEquipment(id: string, input: UpdateEquipmentDTO): Promise<Equipment> {
+  public async updateEquipment(id: string, input: UpdateAssetDTO): Promise<Equipment> {
     try {
       return toEquipment(await this.database.equipment.update({ where: { id }, data: input }));
     } catch (error) {

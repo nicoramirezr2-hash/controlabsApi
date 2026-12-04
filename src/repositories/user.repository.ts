@@ -1,6 +1,6 @@
 import { Prisma, PrismaClient } from '@prisma/client';
 import { UserRole } from '../auth/roles';
-import { UpdateManagedUserDTO } from '../dtos/management.dto';
+import { UpdateUserDTO } from '../dtos/user.dto';
 import { DomainError } from '../errors/domain.error';
 
 export interface ManagedUser {
@@ -16,7 +16,7 @@ export interface UserRepository {
   listUsers(): Promise<ManagedUser[]>;
   createUser(input: { email: string; nombre: string; rol: UserRole; passwordHash: string }): Promise<ManagedUser>;
   findUserById(id: string): Promise<ManagedUser | null>;
-  updateUser(id: string, input: UpdateManagedUserDTO & { passwordHash?: string }): Promise<ManagedUser>;
+  updateUser(id: string, input: UpdateUserDTO & { passwordHash?: string }): Promise<ManagedUser>;
   deactivateUser(id: string): Promise<ManagedUser>;
 }
 
@@ -50,7 +50,7 @@ export class PrismaUserRepository implements UserRepository {
     return user ? toManagedUser(user) : null;
   }
 
-  public async updateUser(id: string, input: UpdateManagedUserDTO & { passwordHash?: string }): Promise<ManagedUser> {
+  public async updateUser(id: string, input: UpdateUserDTO & { passwordHash?: string }): Promise<ManagedUser> {
     try {
       return toManagedUser(await this.database.user.update({
         where: { id },

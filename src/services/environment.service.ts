@@ -1,4 +1,4 @@
-import { CreateRoomDTO, UpdateRoomDTO } from '../dtos/management.dto';
+import { CreateEnvironmentDTO, UpdateEnvironmentDTO } from '../dtos/environment.dto';
 import { EnvironmentRepository, Room } from '../repositories/environment.repository';
 
 export class EnvironmentService {
@@ -8,11 +8,11 @@ export class EnvironmentService {
     return this.repository.listRooms();
   }
 
-  public createRoom(input: CreateRoomDTO): Promise<Room> {
+  public createRoom(input: CreateEnvironmentDTO): Promise<Room> {
     return this.repository.createRoom(input);
   }
 
-  public updateRoom(id: string, input: UpdateRoomDTO): Promise<Room> {
+  public updateRoom(id: string, input: UpdateEnvironmentDTO): Promise<Room> {
     return this.repository.updateRoom(id, input);
   }
 }

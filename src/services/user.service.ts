@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { CreateManagedUserDTO, UpdateManagedUserDTO } from '../dtos/management.dto';
+import { CreateUserDTO, UpdateUserDTO } from '../dtos/user.dto';
 import { DomainError } from '../errors/domain.error';
 import { ManagedUser, UserRepository } from '../repositories/user.repository';
 
@@ -10,7 +10,7 @@ export class UserService {
     return this.repository.listUsers();
   }
 
-  public async createUser(input: CreateManagedUserDTO): Promise<ManagedUser> {
+  public async createUser(input: CreateUserDTO): Promise<ManagedUser> {
     return this.repository.createUser({
       email: input.email.trim().toLowerCase(),
       nombre: input.nombre.trim(),
@@ -27,7 +27,7 @@ export class UserService {
     return user;
   }
 
-  public async updateUser(id: string, input: UpdateManagedUserDTO): Promise<ManagedUser> {
+  public async updateUser(id: string, input: UpdateUserDTO): Promise<ManagedUser> {
     const { password, ...changes } = input;
     return this.repository.updateUser(id, {
       ...changes,

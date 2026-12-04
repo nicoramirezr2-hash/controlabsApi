@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { userService } from '../container';
-import { CreateManagedUserDTO, UpdateManagedUserDTO } from '../dtos/management.dto';
+import { CreateUserDTO, UpdateUserDTO } from '../dtos/user.dto';
 
 export class UserController {
   public static getAllUsers = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -12,7 +12,7 @@ export class UserController {
   };
 
   public static createUser = async (
-    req: Request<Record<string, string>, unknown, CreateManagedUserDTO>,
+    req: Request<Record<string, string>, unknown, CreateUserDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -32,7 +32,7 @@ export class UserController {
   };
 
   public static updatePartialUser = async (
-    req: Request<{ id: string }, unknown, UpdateManagedUserDTO>,
+    req: Request<{ id: string }, unknown, UpdateUserDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

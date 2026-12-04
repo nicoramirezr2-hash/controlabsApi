@@ -1,5 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
-import { CreateRoomDTO, RoomStatus, UpdateRoomDTO } from '../dtos/management.dto';
+import { CreateEnvironmentDTO, RoomStatus, UpdateEnvironmentDTO } from '../dtos/environment.dto';
 import { DomainError } from '../errors/domain.error';
 
 export interface Room {
@@ -12,8 +12,8 @@ export interface Room {
 
 export interface EnvironmentRepository {
   listRooms(): Promise<Room[]>;
-  createRoom(input: CreateRoomDTO): Promise<Room>;
-  updateRoom(id: string, input: UpdateRoomDTO): Promise<Room>;
+  createRoom(input: CreateEnvironmentDTO): Promise<Room>;
+  updateRoom(id: string, input: UpdateEnvironmentDTO): Promise<Room>;
 }
 
 const toRoom = (room: { id: string; nombre: string; bloque: string; capacidadPcs: number; estado: string }): Room => ({
@@ -29,7 +29,7 @@ export class PrismaEnvironmentRepository implements EnvironmentRepository {
     return rooms.map(toRoom);
   }
 
-  public async createRoom(input: CreateRoomDTO): Promise<Room> {
+  public async createRoom(input: CreateEnvironmentDTO): Promise<Room> {
     try {
       return toRoom(await this.database.room.create({ data: input }));
     } catch (error) {
@@ -37,7 +37,7 @@ export class PrismaEnvironmentRepository implements EnvironmentRepository {
     }
   }
 
-  public async updateRoom(id: string, input: UpdateRoomDTO): Promise<Room> {
+  public async updateRoom(id: string, input: UpdateEnvironmentDTO): Promise<Room> {
     try {
       return toRoom(await this.database.room.update({ where: { id }, data: input }));
     } catch (error) {

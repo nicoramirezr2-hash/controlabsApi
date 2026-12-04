@@ -3,16 +3,16 @@ import { UserController }
 from '../controllers/user.controller';
 import {
   validateCreateUser,
-  validateResourceId,
+  validateUserId,
   validateUpdateUser
-} from '../middlewares/validateManagement.middleware';
+} from '../middlewares/validateUser.middleware';
 
 const router = Router();
 
 router.get('/', UserController.getAllUsers);
 router.post('/', validateCreateUser, UserController.createUser);
-router.get('/:id', validateResourceId, UserController.getUserById);
-router.patch('/:id', validateResourceId, validateUpdateUser, UserController.updatePartialUser);
-router.delete('/:id', validateResourceId, UserController.deleteLogicalUser);
+router.get('/:id', validateUserId, UserController.getUserById);
+router.patch('/:id', validateUserId, validateUpdateUser, UserController.updatePartialUser);
+router.delete('/:id', validateUserId, UserController.deleteLogicalUser);
 
 export default router;

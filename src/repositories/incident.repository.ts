@@ -1,5 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
-import { CreateIncidentDTO, IncidentPriority, IncidentStatus, UpdateIncidentDTO } from '../dtos/management.dto';
+import { CreateIncidentDTO, IncidentPriority, IncidentStatus, UpdateIncidentDTO } from '../dtos/incident.dto';
 import { DomainError } from '../errors/domain.error';
 
 export interface Incident {

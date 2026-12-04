@@ -1,16 +1,16 @@
 import { Router } from 'express';
 import { AssetController } from '../controllers/asset.controller';
 import {
-  validateCreateEquipment,
-  validateEquipmentQuery,
-  validateResourceId,
-  validateUpdateEquipment
-} from '../middlewares/validateManagement.middleware';
+  validateAssetId,
+  validateAssetQuery,
+  validateCreateAsset,
+  validateUpdateAsset
+} from '../middlewares/validateAsset.middleware';
 
 const router = Router();
 
-router.post('/', validateCreateEquipment, AssetController.createAsset);
-router.get('/', validateEquipmentQuery, AssetController.getAssets);
-router.patch('/:id', validateResourceId, validateUpdateEquipment, AssetController.updatePartialAsset);
+router.post('/', validateCreateAsset, AssetController.createAsset);
+router.get('/', validateAssetQuery, AssetController.getAssets);
+router.patch('/:id', validateAssetId, validateUpdateAsset, AssetController.updatePartialAsset);
 
 export default router;

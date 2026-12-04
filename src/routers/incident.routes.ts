@@ -4,7 +4,7 @@ import {
   validateCreateIncident,
   validateIncidentId,
   validateUpdateIncident
-} from '../middlewares/validateManagement.middleware';
+} from '../middlewares/validateIncident.middleware';
 
 const router = Router();
 
